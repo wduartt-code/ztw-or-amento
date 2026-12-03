@@ -6,3 +6,6 @@ referencia/
 
 # skills, agentes e configurações locais do Claude Code
 .claude/
+
+.vercel
+.env*

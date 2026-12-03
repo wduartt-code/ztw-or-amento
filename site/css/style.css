@@ -324,7 +324,10 @@ html.is-clean .pager, html.is-clean .dots { opacity: 0; pointer-events: none; }
 .closing .lead { margin: 26px auto 0; max-width: none; font-size: clamp(17px, min(1.45vw, 2.6svh), 21px); text-wrap: pretty; }
 @media (max-width: 900px) { .closing .lead { max-width: 34ch; } }
 .closing .lead .nobr { color: var(--paper); }
-.closing__cta { margin-top: 36px; }
+.closing__cta { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+/* voltar à capa: link de texto simples, discreto */
+.closing__home { padding: 4px 10px; font-size: 15px; font-weight: 500; color: var(--gray-1); transition: color .3s var(--ease); }
+.closing__home:hover, .closing__home:focus-visible { color: var(--paper); }
 /* botão com dois textos no mesmo lugar: o primeiro sobe e desfoca, o segundo entra de baixo (hover no computador, toque no celular) */
 .swap { display: inline-grid; place-items: center; overflow: hidden; padding: 0 28px; height: 52px; transition: background .5s var(--ease), box-shadow .5s var(--ease); }
 .swap.is-alt { background: #1f9d45; box-shadow: 0 10px 30px -10px rgba(48, 209, 88, .6); }
