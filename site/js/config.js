@@ -8,7 +8,7 @@ window.CONFIG = {
   mensagem: 'Olá! Vi o orçamento e quero iniciar os projetos.',
 
   // uma apresentação comercial por empreendimento (cards 2, 3 e 4)
-  apresentacoes: ['Carbon Residente', 'Vale do Silício', 'Space One Tower'],
+  apresentacoes: ['Carbon Residence', 'Vale do Silício', 'Space One Tower'],
 
   // valores em reais: "de" aparece primeiro; com o desconto, o valor cai para "por"
   precos: {
