@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seu orçamento chegou</title>
+  <meta name="description" content="Orçamento: mapa interativo 3D e apresentações comerciais.">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="fonts/sf-display-700.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=24">
+  <script>
+    // esconde o que vai animar; se o JS falhar, mostra tudo depois de 3 s
+    document.documentElement.classList.add('js');
+    window.__failsafe = setTimeout(() => document.documentElement.classList.remove('js'), 3000);
+  </script>
+</head>
+<body>
+
+  <!-- Ícones (traço fino e arredondado, estilo SF Symbols) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.6V4.8a1.3 1.3 0 0 1 1.3-1.3h7.8l8 8a1.3 1.3 0 0 1 0 1.8l-7 7a1.3 1.3 0 0 1-1.8 0z"/><circle cx="8.2" cy="8.2" r="1.4"/></g></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+      <symbol id="i-cable" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l18 3.5M12 6.3V9"/><rect x="7" y="9" width="10" height="10" rx="2.2"/><path d="M7 13.5h10"/></g></symbol>
+      <symbol id="i-anchor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13.5M8.5 10.5h7M4.5 13.5a7.5 7.5 0 0 0 15 0"/></g></symbol>
+      <symbol id="i-umbrella" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5h-17A8.5 8.5 0 0 1 12 3.5z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></g></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 9.5c2-2 3.8-2 5.8 0s3.8 2 5.8 0 3.8-2 5.8 0M2.5 15.5c2-2 3.8-2 5.8 0s3.8 2 5.8 0 3.8-2 5.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></g></symbol>
+      <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="5.8"/><path d="M12 14.8v6"/></g></symbol>
+      <symbol id="i-pier" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5h17M6.5 9.5v6M12 9.5v6M17.5 9.5v6"/><path d="M2.5 19c2-1.6 3.8-1.6 5.8 0s3.8 1.6 5.8 0 3.8-1.6 5.8 0"/></g></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5v-4l1.8-5a2 2 0 0 1 1.9-1.3h7.6a2 2 0 0 1 1.9 1.3l1.8 5v4z"/><path d="M4.5 12.5h15M4.5 16.5v2M19.5 16.5v2"/><circle cx="8" cy="14.5" r=".6" fill="currentColor"/><circle cx="16" cy="14.5" r=".6" fill="currentColor"/></g></symbol>
+    </defs>
+  </svg>
+
+  <nav class="dots" aria-label="Slides"></nav>
+
+  <!-- passador: anterior · posição · próximo (some na capa e nos créditos) -->
+  <div class="pager" aria-label="Navegação">
+    <button class="paddle" type="button" data-prev aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
+    <span class="pager__pos" aria-live="polite"><b data-pos>1</b> de <span data-total>4</span></span>
+    <button class="paddle" type="button" data-next aria-label="Próximo"><svg><use href="#i-right"/></svg></button>
+  </div>
+
+  <main>
+
+    <!-- 00 · Capa -->
+    <section class="slide slide--dark hero" id="inicio" data-title="Início" data-clean>
+      <canvas class="hero__gl" aria-hidden="true"></canvas>
+      <div class="wrap hero__content">
+        <h1 class="display" data-split>Hey, <span class="nobr" data-cliente></span>,<br class="br-desk"> o seu <span class="text-intelligence">orçamento</span> chegou!</h1>
+        <p class="lead" data-reveal>O mapa interativo 3D e as apresentações do <span class="nobr" data-ap="0"></span>, do <span class="nobr" data-ap="1"></span><br class="br-desk"> e do <span class="nobr" data-ap="2"></span>, com tudo o que está incluso e o valor de cada item.</p>
+        <div class="hero__cta" data-reveal><a class="btn btn--primary" href="#mapa">Ver orçamento</a></div>
+      </div>
+      <p class="hero__hint" aria-hidden="true" data-reveal>Role ou use as setas <kbd>→</kbd></p>
+    </section>
+
+    <!-- 01 · Mapa interativo 3D -->
+    <section class="slide slide--light produto" id="mapa" data-title="Mapa interativo 3D">
+      <div class="wrap produto__grid">
+        <div class="produto__visual" data-reveal>
+          <div class="mapbox">
+            <div class="mapwin" data-map="cidade">
+              <div class="mapwin__stage">
+                <img class="mapwin__img" src="img/mapa/itapema-day.webp" alt="Vista aérea de Itapema com empreendimentos e pontos turísticos marcados" width="1672" height="941">
+                <svg class="mapwin__routes" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="mapwin__pins"></div>
+              </div>
+              <p class="mapwin__credit">© OpenStreetMap</p>
+            </div>
+            <div class="routecard" aria-live="polite">
+              <span class="routecard__icon"><svg><use href="#i-car"/></svg></span>
+              <span class="routecard__body">
+                <small>Rota de carro</small>
+                <strong><span data-rc-from>Ponto turístico</span> <span class="routecard__to">até o <span data-rc-to>empreendimento</span></span></strong>
+              </span>
+              <span class="routecard__nums"><b data-rc-km>0 km</b><span data-rc-min>0 min</span></span>
+              <span class="routecard__bar" aria-hidden="true"><i></i></span>
+            </div>
+          </div>
+          <p class="fineprint fineprint--dark">Demonstração com posições ilustrativas. No projeto, entram os seus empreendimentos nos endereços reais.</p>
+        </div>
+
+        <article class="pcard glass" data-reveal>
+          <p class="pcard__kicker">Item 1 de 4</p>
+          <h2 class="pcard__title" data-split>Mapa interativo <span class="text-intelligence">3D</span></h2>
+          <p class="pcard__desc">A cidade vista de cima, com os seus empreendimentos em 3D e tudo o que existe em volta. O comprador entende a localização e escolhe a unidade sem esperar o corretor.</p>
+          <ul class="pcard__items">
+            <li><svg><use href="#i-check"/></svg>3 empreendimentos em modelagem 3D</li>
+            <li><svg><use href="#i-check"/></svg>4 tipos de apartamento em 3D</li>
+            <li><svg><use href="#i-check"/></svg>Painel do corretor</li>
+            <li><svg><use href="#i-check"/></svg>Seleção de disponibilidade</li>
+            <li><svg><use href="#i-check"/></svg>Vista aérea 3D da cidade</li>
+            <li><svg><use href="#i-check"/></svg>Seus empreendimentos no mapa</li>
+            <li><svg><use href="#i-check"/></svg>Pontos turísticos da região</li>
+            <li><svg><use href="#i-check"/></svg>Distância e tempo de carro reais</li>
+            <li><svg><use href="#i-check"/></svg>Zoom da cidade até o bairro</li>
+            <li><svg><use href="#i-check"/></svg>Filtros por bairro e ponto</li>
+            <li><svg><use href="#i-check"/></svg>Projetor e celular</li>
+          </ul>
+          <p class="pcard__more">e outros recursos</p>
+          <div class="price" data-price="mapa">
+            <span class="price__label">Investimento</span>
+            <s class="price__old" data-old></s>
+              <span class="price__pct" data-pct></span>
+            <strong class="price__value" data-value></strong>
+            <span class="price__tag" data-tag><svg><use href="#i-tag"/></svg><span data-desconto></span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02–04 · Apresentações comerciais: montadas a partir do modelo abaixo (uma por nome em CONFIG.apresentacoes) -->
+    <template id="tpl-apresentacao">
+      <section class="slide slide--dark produto produto--apres" data-title="Apresentação">
+        <div class="wrap produto__grid">
+          <div class="produto__visual" data-reveal>
+            <figure class="safari">
+              <div class="safari__bar"><i></i><i></i><i></i><span class="safari__url" data-url></span></div>
+              <div class="safari__screen">
+                <div class="mini">
+                  <small>Apresentação comercial</small>
+                  <strong data-nome></strong>
+                  <span class="mini__lead" data-lead></span>
+                  <div class="mini__art" data-art aria-hidden="true"></div>
+                </div>
+                <div class="safari__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </figure>
+            <p class="fineprint fineprint--dark">Prévia ilustrativa. A apresentação é feita do zero com a marca do empreendimento.</p>
+          </div>
+
+          <article class="pcard glass" data-reveal>
+            <p class="pcard__kicker" data-kicker></p>
+            <h2 class="pcard__title" data-split>Apresentação comercial <span class="text-intelligence nobr" data-nome></span></h2>
+            <p class="pcard__desc">O empreendimento apresentado como um lançamento de grande marca, em um link que roda no projetor do stand e na tela do celular.</p>
+            <ul class="pcard__items">
+              <li><svg><use href="#i-check"/></svg>Slide por slide, com visual premium</li>
+              <li><svg><use href="#i-check"/></svg>Textos e números animados</li>
+              <li><svg><use href="#i-check"/></svg>Gráficos de valorização</li>
+              <li><svg><use href="#i-check"/></svg>Mapa com o empreendimento</li>
+              <li><svg><use href="#i-check"/></svg>Vídeos, depoimentos e imprensa</li>
+              <li><svg><use href="#i-check"/></svg>Cabe em qualquer celular</li>
+              <li><svg><use href="#i-check"/></svg>Link próprio para o WhatsApp</li>
+              <li><svg><use href="#i-check"/></svg>Feita com a marca do empreendimento</li>
+            </ul>
+            <div class="price" data-price="apresentacao">
+              <span class="price__label">Investimento</span>
+              <s class="price__old" data-old></s>
+              <span class="price__pct" data-pct></span>
+              <strong class="price__value" data-value></strong>
+              <span class="price__tag" data-tag><svg><use href="#i-tag"/></svg><span data-desconto></span></span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </template>
+
+    <!-- Resumo: os 4 itens lado a lado + total (montado pelo app.js a partir do modelo abaixo) -->
+    <section class="slide slide--light resumo" id="resumo" data-title="Resumo">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Resumo</p>
+        <h2 class="resumo__title" data-split>Tudo o que está no seu <span class="text-intelligence">orçamento</span>.</h2>
+        <div class="rail" data-stagger></div>
+        <div class="total" data-reveal>
+          <div class="total__text">
+            <span class="total__label">Investimento total</span>
+            <span class="total__save">Você economiza <b data-economia></b></span>
+          </div>
+          <div class="price price--total" data-price="total">
+            <s class="price__old" data-old></s>
+            <span class="price__pct" data-pct></span>
+            <strong class="price__value" data-value></strong>
+            <span class="price__tag" data-tag><svg><use href="#i-tag"/></svg><span data-desconto></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <template id="tpl-resumo">
+      <article class="rcard" data-reveal>
+        <p class="rcard__kicker" data-kicker></p>
+        <h3 class="rcard__name" data-nome></h3>
+        <p class="rcard__desc" data-desc></p>
+        <ul class="rcard__items"></ul>
+        <div class="rcard__price">
+          <s data-old></s><span class="rcard__pct" data-pct></span>
+          <strong data-value></strong>
+        </div>
+      </article>
+    </template>
+
+    <!-- Obrigado + fechamento: as palavras aparecem uma a uma, a frase se forma, encolhe para o topo e o fechamento entra -->
+    <section class="slide slide--dark thanks closing" id="obrigado" data-title="Obrigado">
+      <div class="wrap thanks__in">
+        <h2 class="thanks__title is-big" aria-label="Obrigado pela confiança."><span class="tw">Obrigado</span> <span class="tw">pela</span> <span class="tw tw--hl text-intelligence">confiança</span><span class="tw">.</span></h2>
+        <div class="thanks__more">
+          <h3 class="display closing__title">Foi um <span class="text-intelligence">prazer</span> preparar este orçamento<br class="br-desk"> para vocês, <span class="nobr" data-cliente-curto></span>.</h3>
+          <p class="lead">Estamos ansiosos para começar e para ver o <span class="nobr" data-ap="0"></span>, o <span class="nobr" data-ap="1"></span> e o<br class="br-desk"> <span class="nobr" data-ap="2"></span> ganharem vida junto com vocês.</p>
+          <div class="closing__cta">
+            <!-- no computador o texto troca no hover; no celular troca no toque e abre o WhatsApp 2 s depois -->
+            <a class="btn btn--primary swap" data-whatsapp href="#" target="_blank" rel="noopener">
+              <span class="swap__a">Quero iniciar os projetos</span>
+              <span class="swap__b" aria-hidden="true">Aproveitar <span data-desconto-total></span> de desconto</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <p class="closing__by">powered by <span class="closing__name">Well</span></p>
+    </section>
+
+  </main>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="js/config.js?v=24"></script>
+  <script src="js/previas.js?v=24"></script>
+  <script src="js/app.js?v=24"></script>
+  <script src="js/mapa.js?v=24"></script>
+  <script src="js/sections.js?v=24"></script>
+  <script src="js/hero-gl.js?v=24"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+
+# material de referência (cópias de outro projeto e proposta interna): fica só local
+referencia/
+
+# skills, agentes e configurações locais do Claude Code
+.claude/
